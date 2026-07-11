@@ -56,6 +56,7 @@ public class SecurityConfig {
                     c.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .csrf(AbstractHttpConfigurer::disable)
             .authorizeHttpRequests(c -> {
+                c.requestMatchers("/").permitAll();
                     featureSecurityRules.forEach(r -> r.configure(c));
                     c.anyRequest().authenticated();
                 }
